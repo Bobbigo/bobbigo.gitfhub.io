@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rodrigo Felix Barraza - El Líder Desde Adentro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --secondary: #10b981;
+            --accent: #8b5cf6;
+            --dark: #1f2937;
+            --light: #f3f4f6;
+            --border: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: white;
+        }
+
+        /* HEADER/NAV */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* PORTADA */
+        .portada {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .portada-content {
+            max-width: 800px;
+        }
+
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            border: 4px solid white;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .portada h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .portada-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+            opacity: 0.95;
+        }
+
+        /* SECCIONES */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            border-bottom: 2px solid var(--light);
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* TEST VIA RESULTS */
+        .test-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .resultado-card {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 5px solid var(--secondary);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .resultado-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .resultado-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .resultado-card p {
+            color: var(--dark);
+            line-height: 1.8;
+        }
+
+        /* VALORES */
+        .valores-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .valor-card {
+            background: white;
+            border: 2px solid var(--primary);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .valor-card:hover {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 15px 40px rgba(37, 99, 235, 0.2);
+        }
+
+        .valor-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .valor-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .valor-card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* MISIÓN Y VISIÓN */
+        .mision-vision {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .caja-mision, .caja-vision {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-top: 5px solid;
+        }
+
+        .caja-mision {
+            border-top-color: var(--secondary);
+        }
+
+        .caja-vision {
+            border-top-color: var(--accent);
+        }
+
+        .caja-mision h3, .caja-vision h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .caja-mision p, .caja-vision p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--dark);
+        }
+
+        /* GALERÍA */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .galeria-item {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 200px;
+            transition: transform 0.3s;
+            font-size: 1.1rem;
+            font-weight: 500;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .galeria-item:hover {
+            transform: scale(1.05);
+        }
+
+        .galeria-item.secondary {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .portada h1 {
+                font-size: 2rem;
+            }
+
+            section h2 {
+                font-size: 1.8rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVEGACIÓN -->
+    <header>
+        <nav>
+            <div class="logo">RFB</div>
+            <ul class="nav-links">
+                <li><a href="#portada">Inicio</a></li>
+                <li><a href="#test">Test VIA</a></li>
+                <li><a href="#reflexion">Reflexión</a></li>
+                <li><a href="#mision">Misión</a></li>
+                <li><a href="#galeria">Valores</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- PORTADA -->
+    <section class="portada" id="portada">
+        <div class="portada-content">
+            <div class="avatar">👨‍💼</div>
+            <h1>Rodrigo Félix Barraza</h1>
+            <p class="portada-subtitle">"El liderazgo verdadero nace de la empatía y la integridad"</p>
+            <p style="font-size: 1.1rem; opacity: 0.9;">Líder en formación | Empatía • Integridad • Innovación</p>
+        </div>
+    </section>
+
+    <!-- TEST VIA RESULTS -->
+    <section id="test">
+        <h2>Mis Fortalezas - Test VIA</h2>
+        <p style="text-align: center; color: var(--dark); margin-bottom: 2rem; font-size: 1.05rem;">
+            Resultados de mis principales fortalezas según el test de fortalezas personales
+        </p>
+        <div class="test-results">
+            <div class="resultado-card">
+                <h3>🎯 Liderazgo</h3>
+                <p>Capacidad de guiar, organizar y motivar a otros hacia un objetivo común. Mi fortaleza en liderazgo me permite ser una persona de referencia en mi equipo.</p>
+            </div>
+            <div class="resultado-card">
+                <h3>💡 Creatividad</h3>
+                <p>Pensamiento innovador para resolver problemas de formas nuevas y únicas. Me permite ver oportunidades donde otros ven obstáculos.</p>
+            </div>
+            <div class="resultado-card">
+                <h3>🤝 Inteligencia Emocional</h3>
+                <p>Capacidad de comprender y gestionar emociones propias y ajenas. Esta fortaleza es fundamental para mi desarrollo como líder empático.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- REFLEXIÓN -->
+    <section id="reflexion">
+        <h2>Mi Reflexión sobre Liderazgo</h2>
+        <div style="background: var(--light); padding: 2.5rem; border-radius: 12px; border-left: 5px solid var(--primary);">
+            <p style="font-size: 1.05rem; line-height: 1.9; color: var(--dark); margin-bottom: 1.5rem;">
+                <strong>Mi Visión de Liderazgo:</strong><br>
+                Creo que un verdadero líder es quien inspira mediante el ejemplo, actúa con integridad en todas sus decisiones y se atreve a innovar para crear un impacto positivo. No se trata de poder o autoridad, sino de influencia ganada a través de la confianza y el respeto.
+            </p>
+            <p style="font-size: 1.05rem; line-height: 1.9; color: var(--dark);">
+                <strong>Mi Estilo de Liderazgo:</strong><br>
+                Practico un liderazgo inclusivo donde cada voz es importante. Mi objetivo es crear espacios seguros donde el equipo pueda expresarse, equivocarse y crecer. Considero que la empatía no es debilidad, sino la base de la confianza que genera movilización genuina en los equipos.
+            </p>
+        </div>
+    </section>
+
+    <!-- MISIÓN Y VISIÓN -->
+    <section id="mision">
+        <h2>Mi Propósito de Vida</h2>
+        <div class="mision-vision">
+            <div class="caja-mision">
+                <h3>📍 Mi Misión</h3>
+                <p>
+                    Ser un líder transformacional que inspira a otros a descubrir su mejor versión. Mi propósito es crear impacto positivo mediante la empatía, la integridad y la innovación, generando espacios donde las personas puedan crecer, desarrollarse y contribuir significativamente a sus comunidades.
+                </p>
+            </div>
+            <div class="caja-vision">
+                <h3>🚀 Mi Visión</h3>
+                <p>
+                    Una comunidad donde el liderazgo desde adentro sea la norma; donde cada persona reconozca su capacidad de influencia positiva y la utilice para transformar su entorno. Quiero ser parte de esa cadena de impacto que multiplica líderes conscientes, empáticos e innovadores.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA DE VALORES -->
+    <section id="galeria">
+        <h2>Mis Valores Fundamentales</h2>
+        <div class="galeria">
+            <div class="galeria-item">
+                <div>
+                    <p style="font-size: 2.5rem; margin-bottom: 0.5rem;">❤️</p>
+                    <strong>Empatía</strong>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.95;">Capacidad de entender y conectar con las emociones de otros</p>
+                </div>
+            </div>
+            <div class="galeria-item secondary">
+                <div>
+                    <p style="font-size: 2.5rem; margin-bottom: 0.5rem;">⚖️</p>
+                    <strong>Integridad</strong>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.95;">Actuar coherentemente con mis valores en todas las circunstancias</p>
+                </div>
+            </div>
+            <div class="galeria-item">
+                <div>
+                    <p style="font-size: 2.5rem; margin-bottom: 0.5rem;">💫</p>
+                    <strong>Innovación</strong>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.95;">Pensar diferente para crear soluciones significativas y transformadoras</p>
+                </div>
+            </div>
+            <div class="galeria-item secondary">
+                <div>
+                    <p style="font-size: 2.5rem; margin-bottom: 0.5rem;">🎯</p>
+                    <strong>Propósito</strong>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.95;">Vivir y liderar con claridad en mi dirección y propósito de vida</p>
+                </div>
+            </div>
+            <div class="galeria-item">
+                <div>
+                    <p style="font-size: 2.5rem; margin-bottom: 0.5rem;">🌱</p>
+                    <strong>Crecimiento</strong>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.95;">Compromiso constante con el aprendizaje y la mejora continua</p>
+                </div>
+            </div>
+            <div class="galeria-item secondary">
+                <div>
+                    <p style="font-size: 2.5rem; margin-bottom: 0.5rem;">🤲</p>
+                    <strong>Generosidad</strong>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.95;">Aportar mis talentos para el bienestar colectivo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FRASES INSPIRADORAS -->
+    <section style="background: linear-gradient(135deg, rgba(37, 99, 235, 0.05), rgba(139, 92, 246, 0.05));">
+        <h2 style="color: var(--primary);">Frases que me Inspiran</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div style="background: white; padding: 2rem; border-radius: 12px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+                <p style="font-size: 1.1rem; font-style: italic; color: var(--primary); font-weight: 500; margin-bottom: 1rem;">
+                    "El liderazgo es la capacidad de transformar la visión en realidad"
+                </p>
+                <p style="color: var(--dark); font-size: 0.9rem;">- Warren Bennis</p>
+            </div>
+            <div style="background: white; padding: 2rem; border-radius: 12px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+                <p style="font-size: 1.1rem; font-style: italic; color: var(--accent); font-weight: 500; margin-bottom: 1rem;">
+                    "La integridad es elegir lo correcto aún cuando nadie está mirando"
+                </p>
+                <p style="color: var(--dark); font-size: 0.9rem;">- C.S. Lewis</p>
+            </div>
+            <div style="background: white; padding: 2rem; border-radius: 12px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+                <p style="font-size: 1.1rem; font-style: italic; color: var(--secondary); font-weight: 500; margin-bottom: 1rem;">
+                    "La empatía es la moneda del verdadero liderazgo"
+                </p>
+                <p style="color: var(--dark); font-size: 0.9rem;">- Daniel Goleman</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p style="margin-bottom: 1rem;"><strong>Rodrigo Félix Barraza</strong></p>
+        <p style="opacity: 0.8; font-size: 0.95rem;">El Líder Desde Adentro | Desarrollo de Liderazgo Consciente</p>
+        <p style="margin-top: 1.5rem; opacity: 0.6; font-size: 0.9rem;">© 2024 - Todos los derechos reservados</p>
+    </footer>
+</body>
+</html>
